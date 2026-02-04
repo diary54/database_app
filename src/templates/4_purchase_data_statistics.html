@@ -1,0 +1,100 @@
+{% extends "base.html" %} {% block content %}
+
+
+<p>【①購入情報ー覧】</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">購入ID</th>
+      <th scope="col">ユーザーID</th>
+      <th scope="col">ユーザー名</th>
+      <th scope="col">商品ID</th>
+      <th scope="col">商品名</th>
+      <th scope="col">数量</th>
+      <th scope="col">日付</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for joined_purchase_detail in joined_purchase_details %}
+    <tr>
+      <th scope="row">{{joined_purchase_detail.Purchase.purchase_id}}</th>
+      <td>{{joined_purchase_detail.User.user_id}}</td>
+      <td>{{joined_purchase_detail.User.user_name}}</td>
+      <td>{{joined_purchase_detail.Purchase_detail.item_id}}</td>
+      <td>{{joined_purchase_detail.Item.item_name}}</td>
+      <td>{{joined_purchase_detail.Purchase_detail.quantity}}</td>
+      <td>{{joined_purchase_detail.Purchase.date}}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+<br>
+
+<p>【②検索】</p>
+
+<form action="/serch_purchase" method="post">
+  <div class="row mb-3">
+    <label for="serch-item-name" class="col-sm-2 col-form-label">
+      商品名</label>
+    <div class="col-sm-10">
+      <input type="text" class="form-control" id="serch-item-name" name="serch-item-name">
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label for="serch-user-name" class="col-sm-2 col-form-label">
+      ユーザー名</label>
+    <div class="col-sm-10">
+      <select class="form-control" id="serch-user-name" name="serch-user-name">
+        <option value=""></option>
+        {% for user in users %}
+        <option value="{{user.user_name}}">{{user.user_name}}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- 購入日 -->
+  <div class="row mb-3">
+    <label for="serch-date" class="col-sm-2 col-form-label">
+      購入日</label>
+    <div class="col-sm-10">
+      <input type="date" class="form-control" id="serch-date" name="serch-date">
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">検索</button>
+</form>
+
+<br>
+<br>
+
+<p>【③統計】</p>
+
+<form action="/count_users" method="post">
+  <button type="submit" class="btn btn-primary">1.総顧客数</button>
+</form>
+
+<br>
+
+<form action="/count_quantity" method="post">
+  <button type="submit" class="btn btn-primary">2.総販売商品数量</button>
+</form>
+
+<br>
+
+<form action="/total_sales" method="post">
+  <button type="submit" class="btn btn-primary">3.総売上</button>
+</form>
+
+<br>
+
+<form action="/ranking_items" method="post">
+  <button type="submit" class="btn btn-primary">4.販売数量別ランキング</button>
+</form>
+
+{% endblock %}

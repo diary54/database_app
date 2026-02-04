@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block content %}
+
+<p>【抽出結果】</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ユーザーID</th>
+      <th scope="col">ユーザー名</th>
+      <th scope="col">年齢</th>
+      <th scope="col">性別</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <th scope="row">{{user.user_id}}</th>
+      <td>{{user.user_name}}</td>
+      <td>{{user.age}}</td>
+      <td>{{user.gender}}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
